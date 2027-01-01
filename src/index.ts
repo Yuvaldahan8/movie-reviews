@@ -1,13 +1,6 @@
 import 'dotenv/config';
-import express from 'express';
+import app from './app.js';
 import { connectDB } from './config/db.js';
-
-const app = express();
-app.use(express.json());
-
-app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
-});
 
 const uri = process.env.MONGO_URI;
 if (!uri) {
