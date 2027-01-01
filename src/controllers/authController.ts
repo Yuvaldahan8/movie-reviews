@@ -8,5 +8,9 @@ export async function register(req: Request, res: Response) {
     return;
   }
   const user = await registerUser(email, password);
+    if (!user) {    
+        res.status(409).json({ message: 'User with this email already exists' });
+        return;
+    }
   res.status(201).json({ _id: user._id, email: user.email });
 }

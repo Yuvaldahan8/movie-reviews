@@ -34,3 +34,11 @@ test('register creates a new user', async () => {
   const isMatch = await bcrypt.compare('123456', saved!.password);
   expect(isMatch).toBe(true);
 });
+test('register with existing email returns 409', async () => {
+  const details = { email: 'yuval3@test.com', password: '123456' };
+
+  await request(app).post('/auth/register').send(details);
+  const res = await request(app).post('/auth/register').send(details);
+
+  expect(res.status).toBe(409);
+});
