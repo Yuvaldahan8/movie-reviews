@@ -42,3 +42,21 @@ test('register with existing email returns 409', async () => {
 
   expect(res.status).toBe(409);
 });
+test('login returns an access token', async () => {
+  const details = { email: 'yuval4@test.com', password: '123456' };
+  await request(app).post('/auth/register').send(details);
+
+  const res = await request(app).post('/auth/login').send(details);
+
+  expect(res.status).toBe(200);
+  expect(res.body.accessToken).toBeDefined();
+});
+
+test('login with wrong password returns 401', async () => {
+  const email = 'yuval5@test.com';
+  await request(app).post('/auth/register').send({ email, password: '123456' });
+
+  const res = await request(app).post('/auth/login').send({ email, password: 'wrong' });
+
+  expect(res.status).toBe(401);
+});
