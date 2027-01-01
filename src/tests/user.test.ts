@@ -9,3 +9,5 @@ test('user without password is not valid', async () => {
   const user = new User({ email: 'test@example.com' });
   await expect(user.validate()).rejects.toThrow('password');
 });
+
+
